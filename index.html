@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wishes Under the Same Sky ✨</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+  color: white;
+}
+
+h1 {
+  position: absolute;
+  top: 25px;
+  width: 100%;
+  text-align: center;
+  font-weight: normal;
+  color: #ffd6ec;
+}
+
+.star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+.message {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 20px 26px;
+  border-radius: 16px;
+  max-width: 85%;
+  text-align: center;
+  display: none;
+  backdrop-filter: blur(6px);
+  font-size: 16px;
+}
+
+.hint {
+  position: absolute;
+  bottom: 18px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sixteen wishes, just for you ✨</h1>
+
+<div id="sky"></div>
+
+<div class="message" id="wishBox"></div>
+
+<div class="hint">tap a star ✨</div>
+
+<script>
+const wishes = [
+  "I wish you pass your semester this year and the following one to come.",
+  "I wish you make your parents proud.",
+  "I wish you and your Harshit bhaiya stay together forever.",
+  "I wish everyone you love stays with you.",
+  "I wish you get better at everything you try to do.",
+  "I wish you start saying NO at some things.",
+  "I wish you get whatever your heart desires.",
+  "I wish you get a puppy.",
+  "I wish you can eat how much you want without getting fat.",
+  "I wish you become Saurav Sir’s favourite student.",
+  "I wish you score full marks in maths.",
+  "I wish you crack JEE and study with your Harshit bhaiya.",
+  "I wish you meet more amazing people like me.",
+  "I wish all of your dreams come true.",
+  "I wish I stay with you till eternity.",
+  "I wish you a very Happy Birthday, Akshara 🤍"
+];
+
+const sky = document.getElementById("sky");
+const box = document.getElementById("wishBox");
+
+wishes.forEach((wish, i) => {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.top = Math.random() * 70 + 10 + "%";
+  star.style.left = Math.random() * 80 + 10 + "%";
+  star.onclick = () => {
+    box.innerText = wish;
+    box.style.display = "block";
+  };
+  sky.appendChild(star);
+});
+</script>
+
+</body>
+</html>
